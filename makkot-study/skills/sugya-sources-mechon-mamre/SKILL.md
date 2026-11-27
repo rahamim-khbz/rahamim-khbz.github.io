@@ -25,3 +25,8 @@ Use this skill to populate the collapsible Sources pane for each sugya using one
    - Keep only halakhot linked to the segments of this sugya (plus any Mishneh Torah halakhot explicitly cited in the class audio logs).
    - **Swap Sefaria text with Mechon Mamre's nonvowelized version**: Fetch from `https://mechon-mamre.org/i/<section><ch>.htm` via `mm_fetch.parse_mt_chapter` / `get_mt_by_sefaria_ref`. Always double-check Mechon Mamre's bracketed standard halakha markers (`[ח]`, `[ב]`, etc.) against the Sefaria reference—combining split continuation paragraphs where Mechon Mamre divides a standard halakha, and verifying when a bracketed marker appears mid-paragraph.
 3. **Output**: Write `data/sources/<sugya-id>.json` with `miqra: [...]` and `mishneh_torah: [...]`, each entry containing `ref_he`, `ref_en`, `text_he`, and `url`.
+
+## Helper Script Limits
+- `TANAKH_BOOKS` covers only some books (no Job, Ruth, Chronicles or the Twelve Prophets, among others), and `MT_SECTIONS` only some Mishneh Torah sections. Add entries after confirming their codes on Mechon Mamre.
+- Chapters of 100 and above (Psalms) have not been checked against Mechon Mamre's file naming.
+- Mechon Mamre may answer scripted requests with a bot check; the script then fails with "not found". Do not try to get around the check.

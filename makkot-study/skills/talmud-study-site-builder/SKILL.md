@@ -11,7 +11,10 @@ Use this skill to compile the segmented sugyot, per-sugya sources, and audio met
    - **Cleaned / Original** toggle switch (preserves current playback timestamp and play/pause state when switching).
    - **-30s Rewind** and **+1m Forward** transport buttons.
    - Play/Pause, seek bar, current/total time, playback speed selector (`0.75x`–`2x`), and direct fallback link.
-   - Configurable audio base URL (defaults to Google Drive stream URLs, with a settings popover to point at a podcast proxy or local `audio/` folder).
+   - Default sources: cleaned copies hosted with the site (`audio/<slug>_cleaned.mp3`) and originals streamed from the publisher's own public MP3 URL. A settings popover can point at a podcast proxy or another folder.
+   - Do **not** stream from Google Drive: Drive blocks its files from playing inside other sites' audio players, even when shared publicly.
+   - GitHub Pages limits: 100 MB per file and about 1 GB per site. Larger collections need separate audio hosting. Confirm you may publish the recordings before uploading them.
+   - After deploying, verify that every class file matches its source (size or checksum) and that playback and seeking work.
 2. **Full Class Playlist**:
    - Lists all classes in order with duration, tape/archive number, and Daf range.
    - Highlights classes associated with the currently viewed sugya (including bridging timestamp badges and click-to-jump-to-timestamp support).

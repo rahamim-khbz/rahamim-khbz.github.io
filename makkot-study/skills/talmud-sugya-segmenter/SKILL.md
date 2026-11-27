@@ -9,7 +9,18 @@ Use this skill after running `mechon-mamre-talmud-pull` and `talmud-audio-sugya-
 ## Inputs
 1. Parsed Mechon Mamre chapter JSON (`data/<tractate>_ch<N>_mechon_mamre.json`).
 2. Audio logs (`data/audio_logs/*.json`) produced by `talmud-audio-sugya-mapper`.
-3. Andalusian handout line-breaking conventions (pure Talmud text broken at Mishnah clauses, Gemara questions, answers, objections, resolutions, baraitot, and Mechon Mamre `:` boundaries).
+3. Line-breaking conventions modeled on Andalusian class handouts (see the example below) (pure Talmud text broken at Mishnah clauses, Gemara questions, answers, objections, resolutions, baraitot, and Mechon Mamre `:` boundaries).
+
+## Line-Breaking Example
+Each Mishnah clause, question, source citation or answer gets its own line, with the wording untouched:
+```
+כיצד העדים נעשים זוממין                    ← Mishnah: opening clause
+מעידין אנו באיש פלוני שהוא בן גרושה או בן חלוצה      ← Mishnah: the case
+אין אומרים יעשה זה בן גרושה או בן חלוצה תחתיו אלא לוקה ארבעים   ← Mishnah: the ruling
+הא כיצד אין העדים נעשים זוממין מיבעי ליה       ← Gemara: question
+תנא התם קאי                          ← Gemara: answer
+```
+The arrows and labels are explanation only; never put them in `lines`.
 
 ## Output Schema (`data/sugyot_<range>.json`)
 ```json

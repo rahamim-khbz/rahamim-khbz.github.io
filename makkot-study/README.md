@@ -2,7 +2,7 @@
 
 ## About This Project
 
-This site pairs **Hakham José Faur's** audio shiurim on *Masekhet Makkot* (c. 1984–1985, YafeBeito archive) with a clean, uncluttered study text of the Talmud and its core primary sources (*Miqra* and *Mishneh Torah*).
+This site pairs **Hakham José Faur's** audio shiurim on *Masekhet Makkot* (YafeBeito archive) with a clean, uncluttered study text of the Talmud and its core primary sources (*Miqra* and *Mishneh Torah*).
 
 In keeping with the Andalusian pedagogical method Hakham Faur taught (*Suratha Dishma'ta* — focusing first on exact *girsa*, recitation, and structural logic before secondary commentary), each sugya page presents **only the pure Talmudic text**, segmented into logical sentences so the student can follow the architecture of the argument directly alongside the audio class.
 
@@ -12,7 +12,7 @@ The current release covers **Chapter 1, Daf 2a–3b** (11 sugyot across 8 surviv
 
 ## Our Process
 
-Every page on this site is built through a repeatable, five-stage pipeline powered by parallel AI subagents ("Hydrogen agents") and deterministic verification scripts:
+Every page on this site is built through a repeatable, five-stage pipeline powered by parallel AI subagents and deterministic verification scripts:
 
 ### 1. Pulling the Primary Talmud Text (Mechon Mamre)
 - The full Hebrew/Aramaic text of *Masekhet Makkot* Chapter 1 is pulled from **Mechon Mamre's Babylonian Talmud edition** (`mechon-mamre.org/b/l/l4501.htm`, Vilna *girsa*), preserving Daf/Amud headers, Mishnah/Gemara boundaries, inline biblical citations, and textual markers (`<...>`, `[...]`).
@@ -30,7 +30,7 @@ Every page on this site is built through a repeatable, five-stage pipeline power
 ### 3. Sugya Segmentation & Sentence-Level Line Breaking
 - Using the audio logs as the guide, a **sugya-segmenter agent** divides the chapter into sequential sugyot that mirror how Hakham Faur actually teaches the material.
 - Modeled on the Andalusian class handouts, each sugya is broken down into clean, sentence-level lines at natural Talmudic boundaries (Mishnah clauses, Gemara questions, answers, objections, resolutions, baraitot, and Mechon Mamre `:` markers).
-- **Zero-loss verification**: A programmatic check confirms that concatenating all segmented lines reproduces **100% of the Mechon Mamre text character-for-character** (for Daf 2a–3b: 11 sugyot, 130 lines, 1,497 words, zero dropped or altered words).
+- **Zero-loss verification**: The pipeline includes a programmatic check that the concatenated lines reproduce the Mechon Mamre text with no dropped or altered words (current release: 11 sugyot, 130 lines, 1,497 words).
 
 ### 4. Per-Sugya Sources Pane (Miqra & Mishneh Torah)
 - A dedicated **sources agent** is dispatched for each individual sugya page to populate its collapsible **Sources** drawer:

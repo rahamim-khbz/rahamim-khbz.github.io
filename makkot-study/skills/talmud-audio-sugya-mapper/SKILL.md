@@ -7,8 +7,10 @@ description: Downloads cleaned Talmud audio classes from Google Drive, splits th
 Use this skill to process a batch of Talmud shiurim MP3s from Google Drive (or local audio files) and produce structured JSON audio logs mapping each class to exact Talmudic sugyot, handling multi-class sugyot and classes that bridge two sugyot.
 
 ## Prerequisites
-- `gdrive` CLI authenticated (`gdrive auth status`) if pulling from Google Drive
-- `ffmpeg` installed (`sudo apt-get install -y ffmpeg`)
+These are specific to the agent environment this skill was written in; substitute your own equivalents.
+- A model that can **listen to audio**, and a file-viewing tool that passes audio to it (here `view_file`). A text-only agent cannot do Step 2; give it timestamped transcripts instead.
+- A `gdrive` command-line tool, authenticated (`gdrive auth status`), only if pulling from Google Drive; local MP3 files work without it
+- `ffmpeg` installed (Debian/Ubuntu: `sudo apt-get install -y ffmpeg`; macOS: `brew install ffmpeg`)
 - Target directories: `<project>/audio/chunks/` and `<project>/data/audio_logs/`
 
 ## Step 1 — Download & Chunk Audio

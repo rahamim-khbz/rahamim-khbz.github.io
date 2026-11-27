@@ -24,6 +24,7 @@ Examples:
    ```bash
    curl -sS "https://mechon-mamre.org/b/l/l4501.htm" -o data/l4501_raw.htm
    ```
+   Mechon Mamre may answer automated requests with a bot check (a page titled "Just a moment...") instead of the text. If it does, do not try to get around the check: save the chapter from a normal browser or use the site's downloadable edition, and respect its terms of use.
 2. **Parse `<P class='t'>` blocks into structured JSON**:
    ```python
    import re, html, json, sys
@@ -48,6 +49,7 @@ Examples:
    json.dump(parsed, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
    ```
 3. **Verify**:
+   - Confirm the parser found at least one block; zero blocks usually means the saved file is not the chapter page.
    - Confirm UTF-8 Hebrew text renders cleanly with no HTML entities (`&lt;`, `&gt;`, `&nbsp;`).
    - Confirm Mechon Mamre markers (`:`, `(דברים יט)`, `<...>`, `[...]`) are preserved verbatim.
    - Never alter or add commentary to the raw extracted text.
