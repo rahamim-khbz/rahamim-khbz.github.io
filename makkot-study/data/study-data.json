@@ -11,7 +11,7 @@
       "number": 1,
       "title": "Makkot 1",
       "durationSec": 5664,
-      "cleanedId": "1eKibpqz_hoWsQ5MyiSNRkCOo67HhuNWX",
+      "cleanedId": "10TsqlEzTfGpcCajpMC4Hw-ZlNidJQ5q9",
       "originalId": "1srTUJBiqOvXQg4LLWqyg8FjHXiotjK0r",
       "daf_range": "2a",
       "bridges_sugyot": false
@@ -22,7 +22,7 @@
       "number": 2,
       "title": "Makkot 2",
       "durationSec": 5652,
-      "cleanedId": "1liwiApVnqJDp8m4bwcHvt47WllP9pw6-",
+      "cleanedId": "1vJLPBr2ykHyezMJma4E6zn7I95NVwonv",
       "originalId": "16kfmpFRF0pZN9pxCT9WmBNrmZ5wHnL_J",
       "daf_range": "2a-2b",
       "bridges_sugyot": true
@@ -33,7 +33,7 @@
       "number": 3,
       "title": "Makkot 3",
       "durationSec": 5622,
-      "cleanedId": "13ZP-WXJgO5WtC4v0vd3uZOppdDvFUxyA",
+      "cleanedId": "1JuwEJknXTkEMJ8EtcNz3wWGdMhryimY4",
       "originalId": "1j_lnA7mfAQDsxLOi2sEEwGiiNYAK-FdF",
       "daf_range": "2b–3a",
       "bridges_sugyot": true
@@ -44,7 +44,7 @@
       "number": 4,
       "title": "Makkot 4",
       "durationSec": 5652,
-      "cleanedId": "1Hmg-OZjRc_JEdGb6P1Q2Sb4zgpmlXIvA",
+      "cleanedId": "1S345U2ZZaAClPAhfI82ejqH57QeMQrdh",
       "originalId": "1ghrWHxR0uNhLMu-a38FyE-No3PY-ds9v",
       "daf_range": "2b–3a",
       "bridges_sugyot": true
@@ -55,7 +55,7 @@
       "number": 6,
       "title": "Makkot 6: Daf 3a",
       "durationSec": 5652,
-      "cleanedId": "1aHmWeekbP-d5T5fmI6NV3Y649647k890",
+      "cleanedId": "1ccs6GJA44uuI6BQWLiL-Xz7HQMEosCyS",
       "originalId": "1trlyHIR7On86HnqUvYafofU3Y8z3WeQN",
       "daf_range": "3a",
       "bridges_sugyot": false
@@ -66,7 +66,7 @@
       "number": 7,
       "title": "Makkot 7",
       "durationSec": 5442,
-      "cleanedId": "14tzTLy2hLGfiqQPChzYhHbSxBdqSRKt8",
+      "cleanedId": "1U2aj_NLldQKuAr3M2X0ow-9Mdv2trBlV",
       "originalId": "1Pvvm_XksRNpM1OFimKSfkYerNxi174Lv",
       "daf_range": "3b",
       "bridges_sugyot": true
@@ -77,7 +77,7 @@
       "number": 8,
       "title": "Makkot 8",
       "durationSec": 5496,
-      "cleanedId": "18jcwBW4aeG06cCMQQR75GxIYkHp1crKk",
+      "cleanedId": "1IbouKvkDZYh2E7UlhDmd65e5aq-mxzgk",
       "originalId": "1JkZocZ_LZWP1n3iyHWpzjPb9z9cdNNu6",
       "daf_range": "3b",
       "bridges_sugyot": true
@@ -88,7 +88,7 @@
       "number": 10,
       "title": "Makkot 10",
       "durationSec": 5634,
-      "cleanedId": "1CMIMvZjE19PglfZNisxcbq8D_72uteqG",
+      "cleanedId": "1UiKSs5cYNT_-VKpW4iywLeQWxHPy-0EI",
       "originalId": "1fczrg-AKwhkchqjiGw2ufD7Yg2A91ycs",
       "daf_range": "3b-4a",
       "bridges_sugyot": false
