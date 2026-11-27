@@ -16,5 +16,5 @@ A static, GitHub Pages-ready scholarly web application pairing **Hakham José Fa
 4. Your site will be live at `https://<username>.github.io/<repo>/`.
 
 ## Audio Hosting Options
-- **Default**: Plays the cleaned recordings from `audio/`. **Original ↗** opens the original in Google Drive (subject to that file's sharing settings); Drive does not allow in-page playback.
+- **Default**: Plays the cleaned recordings from `audio/`. **Original** streams from YafeBeito's published file (`https://yafebeito.s3.amazonaws.com/classes/<YB>.mp3`).
 - **Custom Proxy / Local Folder**: Click the gear icon (⚙) in the bottom audio bar to configure a Faurcast proxy template (e.g. `https://your-proxy/stream?id={id}`) or a local folder (e.g. `audio/` with `makkot_01_cleaned.mp3` / `makkot_01_original.mp3`).

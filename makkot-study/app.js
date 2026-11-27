@@ -12,8 +12,7 @@
     data: null,
     currentSugyaIndex: 0,
     currentClassSlug: null,
-    // Only a custom audio source can play the originals in the page.
-    audioMode: (localStorage.getItem(STORAGE_KEYS.audioBase) && localStorage.getItem(STORAGE_KEYS.mode)) || 'cleaned',
+    audioMode: localStorage.getItem(STORAGE_KEYS.mode) || 'cleaned',
     audioBaseUrl: localStorage.getItem(STORAGE_KEYS.audioBase) || '',
     hebrewFontRem: parseFloat(localStorage.getItem(STORAGE_KEYS.fontSize)) || 1.38,
     playbackRate: parseFloat(localStorage.getItem(STORAGE_KEYS.rate)) || 1,
@@ -125,8 +124,10 @@
     const fileId = mode === 'original' ? cls.originalId : cls.cleanedId;
     const base = (state.audioBaseUrl || '').trim();
     if (!base) {
-      // The cleaned recordings are hosted with the site.
-      return `audio/${cls.slug}_cleaned.mp3`;
+      // Cleaned copies are hosted with the site; originals stream from YafeBeito.
+      return mode === 'original'
+        ? `https://yafebeito.s3.amazonaws.com/classes/${encodeURIComponent(cls.yb)}.mp3`
+        : `audio/${cls.slug}_cleaned.mp3`;
     }
     if (base.includes('{id}') || base.includes('{slug}') || base.includes('{mode}')) {
       return base
@@ -490,8 +491,6 @@
     el.modeCleaned.setAttribute('aria-checked', String(isCleaned));
     el.modeOriginal.classList.toggle('active', !isCleaned);
     el.modeOriginal.setAttribute('aria-checked', String(!isCleaned));
-    el.modeOriginal.textContent = state.audioBaseUrl ? 'Original' : 'Original ↗';
-    el.modeOriginal.title = state.audioBaseUrl ? '' : 'Opens the original recording in Google Drive';
   }
 
   function updatePlayPauseUI() {
@@ -558,10 +557,6 @@
 
   function switchAudioMode(newMode) {
     const cls = getCurrentClass();
-    if (newMode === 'original' && !state.audioBaseUrl) {
-      window.open(getDriveViewUrl(cls.originalId), '_blank', 'noopener');
-      return;
-    }
     if (newMode === state.audioMode) return;
     const wasPlaying = !el.audioEl.paused && !el.audioEl.ended;
     const savedTime = Number.isFinite(el.audioEl.currentTime) ? el.audioEl.currentTime : 0;
@@ -789,8 +784,6 @@
     el.saveAudioBase.addEventListener('click', () => {
       state.audioBaseUrl = el.audioBaseInput.value.trim();
       localStorage.setItem(STORAGE_KEYS.audioBase, state.audioBaseUrl);
-      if (!state.audioBaseUrl) state.audioMode = 'cleaned';
-      updateModeButtons();
       toggleSettingsPopover(false);
       const cls = getCurrentClass();
       if (cls) {
@@ -804,8 +797,6 @@
       state.audioBaseUrl = '';
       el.audioBaseInput.value = '';
       localStorage.removeItem(STORAGE_KEYS.audioBase);
-      state.audioMode = 'cleaned';
-      updateModeButtons();
       toggleSettingsPopover(false);
       const cls = getCurrentClass();
       if (cls) {
