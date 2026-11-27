@@ -159,7 +159,7 @@
       <!-- Friendly Playback Fallback Banner -->
       <div id="audio-error" class="audio-error" role="alert" hidden>
         <div class="audio-error-inner">
-          <span id="audio-error-text">Unable to stream directly from Google Drive in this browser (Drive may require sign-in or block cross-origin streaming for large files).</span>
+          <span id="audio-error-text">Could not load the audio.</span>
           <div class="audio-error-actions">
             <a id="audio-error-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="error-action-btn primary">Open in Drive ↗</a>
             <button type="button" id="audio-error-settings-btn" class="error-action-btn">Configure Audio URL</button>
@@ -175,7 +175,7 @@
           <button type="button" id="close-settings-btn" class="icon-btn" aria-label="Close settings">✕</button>
         </div>
         <p class="settings-help">
-          By default, audio streams from Google Drive. For seamless GitHub Pages playback or a Faurcast proxy, enter a base URL or template (supports <code>{id}</code>, <code>{slug}</code>, and <code>{mode}</code>):
+          By default, the cleaned audio is served with this site. To use a different source, such as a Faurcast proxy, enter a base URL or template (supports <code>{id}</code>, <code>{slug}</code>, and <code>{mode}</code>):
         </p>
         <input type="text" id="audio-base-input" class="settings-input" placeholder="e.g. audio/ or https://proxy.example.com/drive?id={id}" />
         <p class="settings-examples">
@@ -183,7 +183,7 @@
           Proxy example: <code>https://your-proxy/stream?id={id}</code>
         </p>
         <div class="settings-actions">
-          <button type="button" id="reset-audio-base" class="btn-secondary">Reset to Google Drive</button>
+          <button type="button" id="reset-audio-base" class="btn-secondary">Reset to default</button>
           <button type="button" id="save-audio-base" class="btn-primary">Save &amp; Reload</button>
         </div>
       </div>

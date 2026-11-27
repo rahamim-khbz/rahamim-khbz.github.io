@@ -7,7 +7,7 @@ A static, GitHub Pages-ready scholarly web application pairing **Hakham José Fa
 - `styles.css` — Warm Sephardic/Andalusian scholarly manuscript theme
 - `app.js` — Sugya reader, collapsible sources pane, playlist & persistent audio player
 - `data/study-data.json` — Segmented sugyot, Mechon Mamre texts, sources, and Drive audio metadata
-- `preview-self-contained.html` — Standalone single-file HTML bundle (works offline with zero `fetch` requests)
+- `audio/` — Cleaned MP3 of each class (`makkot_01_cleaned.mp3`, …)
 
 ## Deploying to GitHub Pages
 1. Create a GitHub repository (or push this `site/` directory to a branch such as `main` or `gh-pages`).
@@ -16,5 +16,5 @@ A static, GitHub Pages-ready scholarly web application pairing **Hakham José Fa
 4. Your site will be live at `https://<username>.github.io/<repo>/`.
 
 ## Audio Hosting Options
-- **Default**: Streams directly from Google Drive (`https://drive.google.com/uc?export=download&id=<FILE_ID>`) with a one-click **Open in Drive** fallback.
+- **Default**: Plays the cleaned recordings from `audio/`. **Original ↗** opens the original in Google Drive (subject to that file's sharing settings); Drive does not allow in-page playback.
 - **Custom Proxy / Local Folder**: Click the gear icon (⚙) in the bottom audio bar to configure a Faurcast proxy template (e.g. `https://your-proxy/stream?id={id}`) or a local folder (e.g. `audio/` with `makkot_01_cleaned.mp3` / `makkot_01_original.mp3`).
