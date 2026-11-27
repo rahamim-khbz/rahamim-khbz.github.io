@@ -67,5 +67,5 @@ Each stage above is encapsulated as a reusable agent skill ([`mechon-mamre-talmu
 - `audio/` — Cleaned MP3 of each class (`makkot_01_cleaned.mp3`, …)
 
 ## Audio Hosting Options
-- **Default**: Plays the cleaned recordings from `audio/`. **Original** streams from YafeBeito's published file (`https://yafebeito.s3.amazonaws.com/classes/<YB>.mp3`).
+- **Default**: Plays the cleaned recordings from `audio/`. **Original** streams from YafeBeito's published file (`https://yafebeito.s3.amazonaws.com/classes/<YB>.mp3`). The link beside the class title opens the shared Drive copy in Cleaned mode and the YafeBeito file in Original mode.
 - **Custom Proxy / Local Folder**: Click the gear icon (⚙) in the bottom audio bar to configure a Faurcast proxy template (e.g. `https://your-proxy/stream?id={id}`) or a local folder (e.g. `audio/` with `makkot_01_cleaned.mp3` / `makkot_01_original.mp3`).

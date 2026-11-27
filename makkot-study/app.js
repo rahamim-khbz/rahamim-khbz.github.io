@@ -120,13 +120,24 @@
     return `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view`;
   }
 
+  function getYafeBeitoUrl(yb) {
+    return `https://yafebeito.s3.amazonaws.com/classes/${encodeURIComponent(yb)}.mp3`;
+  }
+
+  /* Where a visitor can open the recording outside the player. */
+  function getSourceLink(cls, mode) {
+    return mode === 'original'
+      ? { name: 'YafeBeito', url: getYafeBeitoUrl(cls.yb) }
+      : { name: 'Drive', url: getDriveViewUrl(cls.cleanedId) };
+  }
+
   function resolveAudioUrl(cls, mode) {
     const fileId = mode === 'original' ? cls.originalId : cls.cleanedId;
     const base = (state.audioBaseUrl || '').trim();
     if (!base) {
       // Cleaned copies are hosted with the site; originals stream from YafeBeito.
       return mode === 'original'
-        ? `https://yafebeito.s3.amazonaws.com/classes/${encodeURIComponent(cls.yb)}.mp3`
+        ? getYafeBeitoUrl(cls.yb)
         : `audio/${cls.slug}_cleaned.mp3`;
     }
     if (base.includes('{id}') || base.includes('{slug}') || base.includes('{mode}')) {
@@ -505,11 +516,11 @@
   }
 
   function showAudioError(cls) {
-    const fileId = state.audioMode === 'original' ? cls.originalId : cls.cleanedId;
-    const driveUrl = getDriveViewUrl(fileId);
-    el.audioErrorDriveLink.href = driveUrl;
+    const source = getSourceLink(cls, state.audioMode);
+    el.audioErrorDriveLink.href = source.url;
+    el.audioErrorDriveLink.textContent = `Open in ${source.name} ↗`;
     el.audioErrorText.textContent = state.audioBaseUrl
-      ? `Unable to load audio from "${resolveAudioUrl(cls, state.audioMode)}". Check your Audio Source URL or open directly in Google Drive.`
+      ? `Unable to load audio from "${resolveAudioUrl(cls, state.audioMode)}". Check your Audio Source URL or open it in ${source.name}.`
       : `Could not load the audio for "${cls.title}". Check your connection and press play again.`;
     el.audioError.hidden = false;
   }
@@ -525,13 +536,14 @@
 
     hideAudioError();
 
-    const fileId = state.audioMode === 'original' ? cls.originalId : cls.cleanedId;
-    const driveUrl = getDriveViewUrl(fileId);
+    const source = getSourceLink(cls, state.audioMode);
     const streamUrl = resolveAudioUrl(cls, state.audioMode);
 
     el.playerTitle.textContent = cls.title;
     el.playerYb.textContent = `YB ${cls.yb}`;
-    el.driveLink.href = driveUrl;
+    el.driveLink.href = source.url;
+    el.driveLink.textContent = `${source.name} ↗`;
+    el.driveLink.title = `Open audio file in ${source.name}`;
 
     el.timeCurrent.textContent = formatTime(startSec);
     el.timeDuration.textContent = formatTime(cls.durationSec);
