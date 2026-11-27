@@ -107,7 +107,7 @@
           "yb": "260",
           "title": "Makkot 1",
           "start_sec": 0,
-          "timestamp_note": "Full class (00:00–96:00)"
+          "timestamp_note": "Full class (00:00–94:26)"
         },
         {
           "slug": "makkot_02",
@@ -911,7 +911,7 @@
           "yb": "266",
           "title": "Makkot 6: Daf 3a",
           "start_sec": 60,
-          "timestamp_note": "01:00–95:00"
+          "timestamp_note": "01:00–94:09"
         },
         {
           "slug": "makkot_07",
@@ -1056,7 +1056,7 @@
           "yb": "267",
           "title": "Makkot 7",
           "start_sec": 2475,
-          "timestamp_note": "41:15–91:10"
+          "timestamp_note": "41:15–90:41"
         },
         {
           "slug": "makkot_08",
@@ -1249,7 +1249,7 @@
           "yb": "268",
           "title": "Makkot 8",
           "start_sec": 2330,
-          "timestamp_note": "38:50–93:00"
+          "timestamp_note": "38:50–91:35"
         }
       ],
       "lines": [
@@ -1305,7 +1305,7 @@
           "yb": "269",
           "title": "Makkot 10",
           "start_sec": 0,
-          "timestamp_note": "Full class (00:00–94:30)"
+          "timestamp_note": "Full class (00:00–93:56)"
         }
       ],
       "lines": [
